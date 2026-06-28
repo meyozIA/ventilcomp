@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VentilComp — Comparez les ventilateurs</title>
+    <style>
+        :root {
+            --beige-light: #F7F0E6;
+            --beige: #EDE0CF;
+            --beige-dark: #D4B896;
+            --brown-light: #A07855;
+            --brown: #7A5540;
+            --brown-dark: #4A2E1F;
+            --inox: #B0B0B0;
+            --inox-light: #D8D8D8;
+            --inox-dark: #7A7A7A;
+            --white: #FAFAF8;
+            --text-dark: #2D1F15;
+            --text-mid: #6B4C3B;
+            --text-light: #9E7E6A;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: var(--white);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        /* ── Navigation ─────────────────────────────────────────── */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--white);
+            border-bottom: 1px solid var(--beige-dark);
+            padding: 1.1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.4rem;
+            color: var(--brown-dark);
+            letter-spacing: 0.06em;
+        }
+
+        .nav-logo span { color: var(--inox-dark); }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-mid);
+            font-family: 'Arial', sans-serif;
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: color 0.25s;
+        }
+
+        .nav-links a:hover { color: var(--brown); }
+
+        /* ── Hero ───────────────────────────────────────────────── */
+        .hero {
+            background: linear-gradient(135deg, var(--beige-light) 0%, var(--beige) 100%);
+            padding: 7rem 2rem 6rem;
+            text-align: center;
+        }
+
+        .hero-label {
+            font-family: 'Arial', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--brown-light);
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            color: var(--brown-dark);
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero p {
+            font-family: 'Arial', sans-serif;
+            color: var(--text-mid);
+            font-size: 1.05rem;
+            max-width: 580px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: var(--brown);
+            color: var(--white);
+            padding: 1rem 2.8rem;
+            text-decoration: none;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: background 0.25s;
+        }
+
+        .hero-cta:hover { background: var(--brown-dark); }
+
+        /* ── Sections ───────────────────────────────────────────── */
+        .section-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 5.5rem 2rem;
+        }
+
+        .section-alt {
+            background: var(--beige-light);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--brown-dark);
+            margin-bottom: 0.4rem;
+        }
+
+        .section-sub {
+            font-family: 'Arial', sans-serif;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 3.5rem;
+        }
+
+        /* ── Cards des 4 types ──────────────────────────────────── */
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .type-card {
+            background: var(--white);
+            border: 1px solid var(--beige-dark);
+            padding: 2rem 1.8rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .type-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 35px rgba(74, 46, 31, 0.1);
+        }
+
+        .type-icon { font-size: 2.8rem; margin-bottom: 1rem; }
+
+        .type-card h3 {
+            font-size: 1.15rem;
+            color: var(--brown-dark);
+            margin-bottom: 0.7rem;
+        }
+
+        .type-card p {
+            font-family: 'Arial', sans-serif;
+            font-size: 0.88rem;
+            color: var(--text-mid);
+            line-height: 1.6;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--beige);
+            color: var(--brown);
+            font-family: 'Arial', sans-serif;
+            font-size: 0.72rem;
+            padding: 0.2rem 0.75rem;
+            border-radius: 20px;
+            margin-top: 1.1rem;
+            margin-right: 0.3rem;
+            letter-spacing: 0.04em;
+        }
+
+        /* ── Fiches détaillées ──────────────────────────────────── */
+        .fiche {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 4.5rem;
+            padding-bottom: 4.5rem;
+            border-bottom: 1px solid var(--beige-dark);
+        }
+
+        .fiche:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .fiche.reverse .fiche-visual { order: 2; }
+        .fiche.reverse .fiche-text   { order: 1; }
+
+        .fiche-visual {
+            background: var(--beige);
+            height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 7rem;
+        }
+
+        .fiche-text h3 {
+            font-size: 1.6rem;
+            color: var(--brown-dark);
+            margin-bottom: 1rem;
+        }
+
+        .fiche-text p {
+            font-family: 'Arial', sans-serif;
+            font-size: 0.92rem;
+            color: var(--text-mid);
+            margin-bottom: 1rem;
+        }
+
+        .fiche-criteres {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .crit-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.45rem 0;
+            border-bottom: 1px solid var(--beige);
+            font-family: 'Arial', sans-serif;
+            font-size: 0.85rem;
+        }
+
+        .crit-label {
+            color: var(--text-light);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.07em;
+        }
+
+        .crit-val {
+            color: var(--brown);
+            font-weight: bold;
+        }
+
+        .stars { color: var(--brown-light); letter-spacing: 0.05em; }
+
+        /* ── Comparateur ────────────────────────────────────────── */
+        .selector-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .sel-btn {
+            padding: 0.75rem 1.6rem;
+            border: 2px solid var(--beige-dark);
+            background: var(--white);
+            color: var(--text-mid);
+            font-family: 'Arial', sans-serif;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sel-btn:hover {
+            border-color: var(--brown);
+            color: var(--brown);
+        }
+
+        .sel-btn.active {
+            background: var(--brown);
+            border-color: var(--brown);
+            color: var(--white);
+        }
+
+        .sel-btn.active:hover {
+            background: var(--brown-dark);
+            border-color: var(--brown-dark);
+        }
+
+        .compare-hint {
+            font-family: 'Arial', sans-serif;
+            font-size: 0.82rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .compare-wrap { overflow-x: auto; }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            border: 1px solid var(--beige-dark);
+        }
+
+        .compare-table th {
+            background: var(--brown);
+            color: var(--white);
+            padding: 1.2rem 1.8rem;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.88rem;
+            font-weight: normal;
+            letter-spacing: 0.05em;
+            text-align: center;
+        }
+
+        .compare-table th:first-child {
+            background: var(--brown-dark);
+            text-align: left;
+            width: 170px;
+        }
+
+        .compare-table td {
+            padding: 1rem 1.8rem;
+            border-bottom: 1px solid var(--beige);
+            font-family: 'Arial', sans-serif;
+            font-size: 0.88rem;
+            text-align: center;
+            color: var(--text-mid);
+            vertical-align: middle;
+        }
+
+        .compare-table td:first-child {
+            text-align: left;
+            background: var(--beige-light);
+            color: var(--text-light);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            font-weight: bold;
+        }
+
+        .compare-table tr:last-child td { border-bottom: none; }
+
+        .compare-table tbody tr:hover td:not(:first-child) {
+            background: #f2e9dc;
+        }
+
+        /* Noise bar */
+        .noise-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .noise-bar {
+            width: 90px;
+            height: 7px;
+            background: var(--beige-dark);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .noise-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(to right, var(--brown-light), var(--brown));
+        }
+
+        /* Score dots */
+        .dots {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+        }
+
+        .dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            border: 2px solid var(--beige-dark);
+            background: var(--white);
+        }
+
+        .dot.on {
+            background: var(--brown-light);
+            border-color: var(--brown-light);
+        }
+
+        /* Style badges */
+        .badge {
+            display: inline-block;
+            background: var(--beige);
+            color: var(--brown);
+            font-size: 0.72rem;
+            padding: 0.15rem 0.65rem;
+            border-radius: 20px;
+            margin: 0.15rem;
+        }
+
+        /* Empty state */
+        .empty {
+            text-align: center;
+            padding: 3.5rem 2rem;
+            color: var(--text-light);
+            font-family: 'Arial', sans-serif;
+        }
+
+        .empty-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+
+        /* ── Footer ─────────────────────────────────────────────── */
+        footer {
+            background: var(--brown-dark);
+            color: var(--beige);
+            text-align: center;
+            padding: 2rem;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.82rem;
+            letter-spacing: 0.04em;
+        }
+
+        /* ── Responsive ─────────────────────────────────────────── */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.1rem; }
+            nav { padding: 1rem 1.5rem; }
+            .nav-links { display: none; }
+            .fiche { grid-template-columns: 1fr; gap: 2rem; }
+            .fiche.reverse .fiche-visual { order: unset; }
+            .fiche.reverse .fiche-text   { order: unset; }
+            .fiche-visual { height: 200px; font-size: 5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────────────── -->
+<nav>
+    <div class="nav-logo">Ventil<span>Comp</span></div>
+    <ul class="nav-links">
+        <li><a href="#types">Les types</a></li>
+        <li><a href="#fiches">Fiches</a></li>
+        <li><a href="#comparateur">Comparateur</a></li>
+    </ul>
+</nav>
+
+<!-- ── Hero ───────────────────────────────────────────────────────── -->
+<div class="hero">
+    <p class="hero-label">Guide & comparatif</p>
+    <h1>Quel ventilateur<br>est fait pour vous ?</h1>
+    <p>Comparez les 4 grands types de ventilateurs selon leur design, leur niveau sonore, leur encombrement et leur intégration dans votre intérieur.</p>
+    <a href="#comparateur" class="hero-cta">Lancer le comparateur</a>
+</div>
+
+<!-- ── Les 4 types ─────────────────────────────────────────────────── -->
+<div id="types">
+    <div class="section-wrap">
+        <h2 class="section-title">Les 4 types de ventilateurs</h2>
+        <p class="section-sub">Un aperçu rapide pour vous orienter</p>
+        <div class="types-grid">
+            <div class="type-card">
+                <div class="type-icon">🌀</div>
+                <h3>Sur pied</h3>
+                <p>Le classique polyvalent. Se déplace facilement d'une pièce à l'autre, réglable en hauteur. Efficace pour les grandes surfaces.</p>
+                <span class="tag">Mobile</span>
+                <span class="tag">Polyvalent</span>
+            </div>
+            <div class="type-card">
+                <div class="type-icon">💨</div>
+                <h3>Hélice (bureau)</h3>
+                <p>Compact et pratique, idéal posé sur un bureau ou une table de nuit. Parfait pour un usage personnel et ciblé.</p>
+                <span class="tag">Compact</span>
+                <span class="tag">Bureau</span>
+            </div>
+            <div class="type-card">
+                <div class="type-icon">⚙️</div>
+                <h3>Plafond</h3>
+                <p>Le plus silencieux et le plus design. S'intègre parfaitement dans un intérieur soigné. Nécessite une installation fixe au plafond.</p>
+                <span class="tag">Silencieux</span>
+                <span class="tag">Design</span>
+            </div>
+            <div class="type-card">
+                <div class="type-icon">🏛️</div>
+                <h3>Colonne</h3>
+                <p>Élégant et discret. Empreinte au sol minimale, diffusion d'air large. Idéal pour les intérieurs contemporains.</p>
+                <span class="tag">Élégant</span>
+                <span class="tag">Moderne</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── Fiches détaillées ───────────────────────────────────────────── -->
+<div id="fiches" class="section-alt">
+    <div class="section-wrap">
+        <h2 class="section-title">Fiches détaillées</h2>
+        <p class="section-sub">Tout ce qu'il faut savoir sur chaque type</p>
+
+        <div class="fiche">
+            <div class="fiche-visual">🌀</div>
+            <div class="fiche-text">
+                <h3>Ventilateur sur pied</h3>
+                <p>Le modèle le plus répandu dans les foyers. Réglable en hauteur, orientable à 90°, il peut rafraîchir une pièce entière. Son design reste avant tout fonctionnel — il s'impose visuellement dans l'espace sans vraiment disparaître.</p>
+                <p>Il convient à ceux qui cherchent l'efficacité et la flexibilité, sans contrainte d'installation.</p>
+                <div class="fiche-criteres">
+                    <div class="crit-row"><span class="crit-label">Bruit</span><span class="crit-val">45 — 55 dB</span></div>
+                    <div class="crit-row"><span class="crit-label">Design</span><span class="crit-val stars">★★★☆☆</span></div>
+                    <div class="crit-row"><span class="crit-label">Styles déco</span><span class="crit-val">Classique, Industriel</span></div>
+                    <div class="crit-row"><span class="crit-label">Installation</span><span class="crit-val">Aucune</span></div>
+                    <div class="crit-row"><span class="crit-label">Encombrement</span><span class="crit-val">Moyen</span></div>
+                    <div class="crit-row"><span class="crit-label">Prix indicatif</span><span class="crit-val">30 — 150 €</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="fiche reverse">
+            <div class="fiche-visual">💨</div>
+            <div class="fiche-text">
+                <h3>Ventilateur à hélice (bureau)</h3>
+                <p>Petit et léger, il se pose sur une surface sans encombrer. Son airflow est ciblé plutôt que diffus. Certains modèles rétro en métal brossé s'intègrent très bien dans un intérieur soigné.</p>
+                <p>Parfait pour une personne seule, dans un espace de travail ou une chambre.</p>
+                <div class="fiche-criteres">
+                    <div class="crit-row"><span class="crit-label">Bruit</span><span class="crit-val">40 — 50 dB</span></div>
+                    <div class="crit-row"><span class="crit-label">Design</span><span class="crit-val stars">★★★☆☆</span></div>
+                    <div class="crit-row"><span class="crit-label">Styles déco</span><span class="crit-val">Moderne, Rétro</span></div>
+                    <div class="crit-row"><span class="crit-label">Installation</span><span class="crit-val">Aucune</span></div>
+                    <div class="crit-row"><span class="crit-label">Encombrement</span><span class="crit-val">Faible</span></div>
+                    <div class="crit-row"><span class="crit-label">Prix indicatif</span><span class="crit-val">15 — 80 €</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="fiche">
+            <div class="fiche-visual">⚙️</div>
+            <div class="fiche-text">
+                <h3>Ventilateur de plafond</h3>
+                <p>Le choix des intérieurs soignés. Invisible au sol, il se fond dans la décoration voire la sublime. Extrêmement silencieux, il brasse l'air de toute la pièce en douceur. Réversible, il est aussi utile en hiver pour faire redescendre la chaleur.</p>
+                <p>Son seul inconvénient : une installation électrique au plafond est nécessaire.</p>
+                <div class="fiche-criteres">
+                    <div class="crit-row"><span class="crit-label">Bruit</span><span class="crit-val">30 — 40 dB</span></div>
+                    <div class="crit-row"><span class="crit-label">Design</span><span class="crit-val stars">★★★★★</span></div>
+                    <div class="crit-row"><span class="crit-label">Styles déco</span><span class="crit-val">Scandinave, Moderne, Classique</span></div>
+                    <div class="crit-row"><span class="crit-label">Installation</span><span class="crit-val">Électricien requis</span></div>
+                    <div class="crit-row"><span class="crit-label">Encombrement</span><span class="crit-val">Aucun au sol</span></div>
+                    <div class="crit-row"><span class="crit-label">Prix indicatif</span><span class="crit-val">80 — 500 €</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="fiche reverse">
+            <div class="fiche-visual">🏛️</div>
+            <div class="fiche-text">
+                <h3>Ventilateur colonne</h3>
+                <p>Sa silhouette fine et verticale en fait le plus discret des ventilateurs posés au sol. Il diffuse l'air sur toute sa hauteur et couvre une large zone. Son design épuré s'accorde naturellement avec les intérieurs contemporains et minimalistes.</p>
+                <p>Un bon compromis entre mobilité, esthétique et couverture de la pièce.</p>
+                <div class="fiche-criteres">
+                    <div class="crit-row"><span class="crit-label">Bruit</span><span class="crit-val">35 — 45 dB</span></div>
+                    <div class="crit-row"><span class="crit-label">Design</span><span class="crit-val stars">★★★★☆</span></div>
+                    <div class="crit-row"><span class="crit-label">Styles déco</span><span class="crit-val">Moderne, Minimaliste</span></div>
+                    <div class="crit-row"><span class="crit-label">Installation</span><span class="crit-val">Aucune</span></div>
+                    <div class="crit-row"><span class="crit-label">Encombrement</span><span class="crit-val">Faible</span></div>
+                    <div class="crit-row"><span class="crit-label">Prix indicatif</span><span class="crit-val">50 — 200 €</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── Comparateur ─────────────────────────────────────────────────── -->
+<div id="comparateur">
+    <div class="section-wrap">
+        <h2 class="section-title">Comparateur</h2>
+        <p class="section-sub">Sélectionnez 2 ou 3 types pour les voir côte à côte</p>
+
+        <div class="selector-btns">
+            <button class="sel-btn" data-type="pied"    onclick="toggle(this)">🌀 Sur pied</button>
+            <button class="sel-btn" data-type="helice"  onclick="toggle(this)">💨 Hélice</button>
+            <button class="sel-btn" data-type="plafond" onclick="toggle(this)">⚙️ Plafond</button>
+            <button class="sel-btn" data-type="colonne" onclick="toggle(this)">🏛️ Colonne</button>
+        </div>
+
+        <p class="compare-hint" id="hint">Sélectionnez au moins 2 types pour afficher la comparaison.</p>
+        <div class="compare-wrap" id="compare-out"></div>
+    </div>
+</div>
+
+<!-- ── Footer ─────────────────────────────────────────────────────── -->
+<footer>
+    VentilComp — Guide informatif de comparaison des ventilateurs
+</footer>
+
+<script>
+    const data = {
+        pied: {
+            label: "Sur pied", icon: "🌀",
+            bruit: { text: "45 — 55 dB", pct: 65 },
+            design: 3,
+            styles: ["Classique", "Industriel"],
+            installation: "Aucune",
+            encombrement: "Moyen",
+            prix: "30 — 150 €",
+            usage: "Été"
+        },
+        helice: {
+            label: "Hélice (bureau)", icon: "💨",
+            bruit: { text: "40 — 50 dB", pct: 52 },
+            design: 3,
+            styles: ["Moderne", "Rétro"],
+            installation: "Aucune",
+            encombrement: "Faible",
+            prix: "15 — 80 €",
+            usage: "Été"
+        },
+        plafond: {
+            label: "Plafond", icon: "⚙️",
+            bruit: { text: "30 — 40 dB", pct: 33 },
+            design: 5,
+            styles: ["Scandinave", "Moderne", "Classique", "Industriel"],
+            installation: "Électricien requis",
+            encombrement: "Aucun au sol",
+            prix: "80 — 500 €",
+            usage: "Été + Hiver"
+        },
+        colonne: {
+            label: "Colonne", icon: "🏛️",
+            bruit: { text: "35 — 45 dB", pct: 44 },
+            design: 4,
+            styles: ["Moderne", "Minimaliste"],
+            installation: "Aucune",
+            encombrement: "Faible",
+            prix: "50 — 200 €",
+            usage: "Été"
+        }
+    };
+
+    let selected = [];
+
+    function toggle(btn) {
+        const type = btn.dataset.type;
+        if (btn.classList.contains('active')) {
+            btn.classList.remove('active');
+            selected = selected.filter(t => t !== type);
+        } else {
+            if (selected.length >= 3) return;
+            btn.classList.add('active');
+            selected.push(type);
+        }
+        render();
+    }
+
+    function dots(score) {
+        let html = '<div class="dots">';
+        for (let i = 1; i <= 5; i++) {
+            html += `<div class="dot ${i <= score ? 'on' : ''}"></div>`;
+        }
+        return html + '</div>';
+    }
+
+    function noiseBar(pct) {
+        return `<div class="noise-wrap">
+            <small style="font-size:0.78rem;color:var(--text-light)">${data[selected.find(k => data[k].bruit.pct === pct)]?.bruit.text || ''}</small>
+            <div class="noise-bar"><div class="noise-fill" style="width:${pct}%"></div></div>
+        </div>`;
+    }
+
+    function badges(styles) {
+        return styles.map(s => `<span class="badge">${s}</span>`).join('');
+    }
+
+    function render() {
+        const out = document.getElementById('compare-out');
+        const hint = document.getElementById('hint');
+
+        if (selected.length < 2) {
+            hint.style.display = 'block';
+            out.innerHTML = `<div class="empty"><div class="empty-icon">👆</div><p>Sélectionnez au moins 2 ventilateurs ci-dessus.</p></div>`;
+            return;
+        }
+
+        hint.style.display = 'none';
+        const fans = selected.map(k => ({ key: k, ...data[k] }));
+
+        let t = `<table class="compare-table"><thead><tr><th></th>`;
+        fans.forEach(f => { t += `<th>${f.icon} ${f.label}</th>`; });
+        t += `</tr></thead><tbody>`;
+
+        t += `<tr><td>Niveau sonore</td>`;
+        fans.forEach(f => {
+            t += `<td><div class="noise-wrap">${f.bruit.text}<div class="noise-bar"><div class="noise-fill" style="width:${f.bruit.pct}%"></div></div></div></td>`;
+        });
+        t += `</tr>`;
+
+        t += `<tr><td>Score design</td>`;
+        fans.forEach(f => { t += `<td>${dots(f.design)}</td>`; });
+        t += `</tr>`;
+
+        t += `<tr><td>Styles déco</td>`;
+        fans.forEach(f => { t += `<td>${badges(f.styles)}</td>`; });
+        t += `</tr>`;
+
+        t += `<tr><td>Installation</td>`;
+        fans.forEach(f => { t += `<td>${f.installation}</td>`; });
+        t += `</tr>`;
+
+        t += `<tr><td>Encombrement</td>`;
+        fans.forEach(f => { t += `<td>${f.encombrement}</td>`; });
+        t += `</tr>`;
+
+        t += `<tr><td>Prix indicatif</td>`;
+        fans.forEach(f => { t += `<td><strong>${f.prix}</strong></td>`; });
+        t += `</tr>`;
+
+        t += `<tr><td>Utilisation</td>`;
+        fans.forEach(f => { t += `<td>${f.usage}</td>`; });
+        t += `</tr>`;
+
+        t += `</tbody></table>`;
+        out.innerHTML = t;
+    }
+
+    render();
+</script>
+</body>
+</html>
